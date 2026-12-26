@@ -31,10 +31,13 @@ public class RendezVousController {
 
     @GetMapping
     public List<RendezVous> planning(@RequestParam("veterinaireId") Long veterinaireId,
-            @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+                                     @RequestParam("date") @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
+                                     @RequestHeader(value = "X-User-Role", required = false) String role) {
+        if ("PROPRIETAIRE".equals(role)) {
+            throw new ApiException(HttpStatus.FORBIDDEN, "Reserve a la clinique");
+        }
         return service.planning(veterinaireId, date);
     }
-
     @PutMapping("/{id}/annulation")
     public RendezVous annuler(@PathVariable("id") Long id,
             @RequestHeader(value = "X-User-Id", required = false) String userId,

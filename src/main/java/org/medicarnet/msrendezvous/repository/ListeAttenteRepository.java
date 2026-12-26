@@ -9,4 +9,10 @@ import java.util.List;
 public interface ListeAttenteRepository extends JpaRepository<ListeAttente, Long> {
     List<ListeAttente> findByVeterinaireIdAndDateSouhaiteeAndStatutOrderByDateInscription(
             Long veterinaireId, LocalDate date, StatutListeAttente statut);
+
+    List<ListeAttente> findByVeterinaireIdAndDateSouhaiteeOrderByDateInscription(
+            Long veterinaireId, LocalDate date);
+
+    boolean existsByAnimalIdAndVeterinaireIdAndDateSouhaiteeAndStatut(
+            Long animalId, Long veterinaireId, LocalDate date, StatutListeAttente statut);
 }

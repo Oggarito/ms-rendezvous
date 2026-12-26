@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
 import java.time.LocalDate;
 
-@FeignClient(name = "ms-veterinaire")
+@FeignClient(name = "ms-veterinaire", fallbackFactory = VeterinaireClientFallback.class)
 public interface VeterinaireClient {
     @GetMapping("/api/veterinaires/{id}")
     VeterinaireDto getVeterinaire(@PathVariable("id") Long id);
